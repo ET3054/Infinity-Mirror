@@ -14,7 +14,7 @@ zwischen den Spiegeln immer wieder hin und her geworfen; jede Spiegelung
 kommt etwas schwächer durch die Vorderseite heraus, und daraus entsteht der
 Eindruck eines Tunnels.
 
-Gesteuert wird das Ganze über ein ESP32-Modul, das sich ins WLAN einwählt. Die
+Gesteuert wird das Ganze über ein ESP32-Modul, das über WLAN gesteuert wird. Die
 Muster stellt man im Browser am Handy ein, über die fertige Firmware WLED.
 
 Unser eigentlicher Entwurfsanteil ist die **Controllerplatine**: Sie nimmt die
@@ -51,12 +51,11 @@ die Zahl der LEDs.
 Die Platine macht vier Dinge.
 
 **Sie nimmt die Spannung auf.** Über eine Hohlbuchse vom Steckernetzteil, und
-zusätzlich über eine Schraubklemme daneben. Die Klemme ist nicht nur Komfort:
-Hohlbuchsen sind für diese Ströme grenzwertig, und mit der Klemme kann man bei
-Bedarf mit dickerem Querschnitt direkt einspeisen.
+zusätzlich über eine Schraubklemme daneben. Die Hohlbuchsen sind für diese Ströme grenzwertig, 
+und mit der Klemme kann man bei Bedarf mit dickerem Querschnitt direkt einspeisen.
 
 **Sie schützt.** Eine rückstellende Sicherung begrenzt den Strom, falls am
-Streifen etwas kurzschließt — rückstellend deshalb, weil man beim Aufbauen
+Streifen etwas kurzschließt, rückstellend deshalb, weil man beim Aufbauen
 durchaus mal zwei Drähte zusammenbringt und dann nicht jedes Mal eine Sicherung
 wechseln will. Dahinter sitzt ein Verpolschutz aus einem MOSFET. Man könnte das
 auch mit einer Diode machen, aber die würde bei unseren Strömen spürbar Wärme
@@ -66,7 +65,7 @@ produzieren. Der Transistor macht dasselbe mit einem Bruchteil der Verluste.
 gekostet hat. Ein adressierbarer LED-Streifen zieht seinen Strom nicht
 gleichmäßig: Alle LEDs übernehmen ihre neuen Farbwerte im selben Moment, am Ende
 jedes Datenpakets. Der Strom springt dadurch schlagartig von fast nichts auf
-seinen vollen Wert. Das Netzteil kann so schnell nicht nachregeln — es braucht
+seinen vollen Wert. Das Netzteil kann so schnell nicht nachregeln, es braucht
 einen Augenblick, bis seine Regelung reagiert. In dieser Lücke muss die Spannung
 aus den Kondensatoren auf der Platine kommen, sonst bricht sie ein.
 
@@ -75,11 +74,11 @@ wie schnell er sie abgeben kann. Normale Elkos haben einen vergleichsweise hohen
 Innenwiderstand und sind im ersten Moment träge. Wir haben deshalb
 Polymer-Elkos eingesetzt, die denselben Kapazitätswert mit deutlich kleinerem
 Innenwiderstand liefern. Der Spannungseinbruch beim Lastsprung fällt damit
-spürbar geringer aus.
+spürbar geringer aus. Zudem sind diese auch günstiger im Einkauf.
 
 **Sie wandelt den Datenpegel.** Der ESP32 gibt sein Signal mit 3,3 V aus, die
 LEDs erwarten aber ein höheres Niveau, um ein Signal sicher als „high" zu
-erkennen. In der Praxis funktioniert das oft trotzdem — aber eben nicht
+erkennen. In der Praxis funktioniert das oft trotzdem, aber eben nicht
 zuverlässig, und wir wollten uns nicht darauf verlassen. Ein kleiner
 Pegelwandler-Baustein dazwischen löst das sauber.
 
@@ -93,21 +92,21 @@ bedient hat.
 
 ### Erster Versuch: Bildschirmsteuerung
 
-Zuerst haben wir es so probiert, wie man es naheliegenderweise tut — die KI
+Zuerst haben wir es so probiert, wie man es naheliegenderweise tut: die KI
 schaut auf den Bildschirm und klickt sich durch die Oberfläche. Screenshot
 machen, Knopf suchen, draufklicken, nächster Screenshot.
 
 Das funktioniert grundsätzlich, ist aber für ein Projekt dieser Größe
 unbrauchbar. Jeder einzelne Arbeitsschritt kostet mindestens ein Bild, oft
 mehrere, und ein Layout besteht aus hunderten solcher Schritte. Das Nutzungslimit
-war erschöpft, lange bevor irgendetwas Sinnvolles auf der Platine stand. Dazu
+wäre erschöpft, lange bevor irgendetwas Sinnvolles auf der Platine steht. Dazu
 kommt, dass man auf einem Bild nicht erkennen kann, ob ein Bauteil wirklich
-dort liegt, wo es liegen soll — man sieht Pixel, keine Koordinaten.
+dort liegt, wo es liegen soll.
 
 ### Zweiter Versuch: ein eigenes Plugin
 
 Also haben wir den anderen Weg gewählt und uns selbst ein Plugin für EasyEDA
-gebaut, über das die KI das Programm direkt anspricht — ohne Bildschirm,
+gebaut, über das die KI das Programm direkt anspricht, ohne Bildschirm,
 ohne Klicken. Statt ein Bauteil anzuklicken und zu verschieben, wird es mit
 seinen Koordinaten gesetzt und anschließend ausgelesen, um zu prüfen, ob es
 angekommen ist.
@@ -123,14 +122,14 @@ Wie dieses Plugin gebaut wurde, steht in der zweiten Datei:
 
 Rechnen und prüfen. Die Auslegung der Leiterbahnbreiten nach Norm, das
 systematische Durchgehen aller Verbindungen, die Kontrolle, ob irgendwo zwei
-Lötflächen zu dicht beieinander liegen — das hat sie zuverlässig und
+Lötflächen zu dicht beieinander liegen, das hat sie zuverlässig und
 vollständig gemacht. Von Hand wäre das mühsam und fehleranfällig gewesen.
 
 Sie hat dabei auch zwei echte Fehler in unserer ursprünglichen Vorgabe
 gefunden: Der Verpolschutz war falsch herum gedacht und hätte so nicht
 funktioniert, und ein Widerstand war an der falschen Stelle eingeplant, wodurch
 der Transistor nie durchgeschaltet hätte. Beides hätte dazu geführt, dass die
-Platine nach dem Löten einfach tot gewesen wäre — und beides hätte man ohne
+Platine nach dem Löten einfach tot gewesen wäre und beides hätte man ohne
 Messgerät nur schwer gefunden.
 
 ### Was sie nicht konnte
@@ -159,7 +158,7 @@ Platzierung von Hand neu gemacht, bevor etwas bestellt wurde.
 
 Dabei ist mehr passiert als ein bisschen Schieben. Durch die geordnete
 Anordnung ließen sich sämtliche Leiterbahnen auf die Oberseite legen. Die
-Unterseite ist dadurch eine durchgehende, ungestörte Massefläche geworden —
+Unterseite ist dadurch eine durchgehende, ungestörte Massefläche geworden,
 vorher war sie an mehreren Stellen von Leitungen durchbrochen, die auf die
 andere Lage wechseln mussten. Das ist nicht nur hübscher, sondern elektrisch
 besser: Der Rückstrom findet den kürzesten Weg, und die Fläche, die der
@@ -177,24 +176,22 @@ als dünne Leitung.
 Bestellt wurde bei JLCPCB, fertig bestückt. Das heißt: Wir haben die
 Fertigungsdaten hochgeladen, der Hersteller stellt die Platine her und lötet
 die Bauteile gleich mit auf. Die Alternative wäre gewesen, die Platinen leer zu
-bestellen und selbst zu löten — bei den kleinen Bauformen auf dieser Platine
+bestellen und selbst zu löten, bei den kleinen Bauformen auf dieser Platine
 wäre das mit Hausmitteln mühsam und fehleranfällig geworden.
 
-Das ESP32-Modul ist bewusst nicht mitbestückt, sondern wird gesteckt. So kann
-man es tauschen, ohne an der Platine zu löten, und man kommt an seinen
-USB-Anschluss heran, um die Firmware aufzuspielen.
+Das ESP32-Modul ist bewusst separat bestellt und anschließend selbst auf das PCB gelötet.
 
 ---
 
 ## Der Rahmen
 
-Konstruiert haben wir den Rahmen in Fusion, gedruckt auf einem normalen
-FDM-Drucker in PLA.
+Konstruiert haben wir den Rahmen in Autodesk Fusion, gedruckt auf einem Bambulab A1
+3d-Drucker in PLA.
 
 ### Die Grundidee
 
 Der Rahmen ist so entworfen, dass er die Spiegel selbst hält. In den
-Innenseiten laufen zwei Nuten um — eine für den hinteren Spiegel, eine für die
+Innenseiten laufen zwei Nuten. Eine für den hinteren Spiegel, eine für die
 vordere Scheibe. Die Scheiben werden beim Zusammenbau einfach hineingeschoben.
 Es braucht dadurch keine Halteklammern, keine Leisten, keine Schrauben für die
 Optik, und die Konstruktion wird durch die eingeschobenen Scheiben zusätzlich
@@ -211,8 +208,8 @@ Luft ist nötig, weil ein 3D-Druck nicht maßgenau ist und eine zu enge Nut die
 Scheibe entweder nicht aufnimmt oder beim Hineinschieben verkantet.
 
 Vorne ist es großzügiger: Die Acrylscheibe ist 6 mm dick, die Nut aber 7 mm.
-Der Grund ist die Spiegelfolie, die vorne aufgeklebt wird — wir wussten im
-Voraus nicht genau, wie dick sie aufträgt. Lieber einen Millimeter zu viel
+Der Grund ist die Spiegelfolie, die vorne aufgeklebt wird, wir wussten im
+Voraus nicht genau, wie dick sie ist. Lieber einen Millimeter zu viel
 Platz als eine Scheibe, die am Ende nicht hineingeht.
 
 ### Druckzeit gegen Genauigkeit
@@ -224,7 +221,7 @@ Das war hier nicht machbar: Bei dieser Teilegröße hätte ein einzelnes Segment
 über 18 Stunden gebraucht, und es sind vier Segmente. Mit 0,2 mm liegt ein Teil
 bei etwa acht bis neun Stunden. Das ist der Unterschied zwischen „läuft über
 Nacht" und „blockiert den Drucker drei Tage". Die Genauigkeit, die wir damit
-erreichen, liegt bei ungefähr 0,2 mm — genau deshalb sind die Nuten großzügig
+erreichen, liegt bei ungefähr 0,2 mm, genau deshalb sind die Nuten großzügig
 ausgelegt.
 
 ### Verzug und die Lösung mit den Dübeln
@@ -237,7 +234,7 @@ nicht mehr perfekt plan aneinander.
 Gelöst haben wir das mit kleinen Dübeln, die wir separat gedruckt haben. In den
 Stoßkanten der Segmente sitzen passende Löcher; beim Zusammenbau werden die
 Dübel eingesteckt und verklebt. Sie richten die Teile beim Zusammenfügen
-gegeneinander aus und ziehen den Verzug wieder gerade. Nebenbei machen sie die
+gegeneinander aus und ziehen den Verzug wieder etwas gerade. Nebenbei machen sie die
 Klebestellen deutlich stabiler, weil die Verbindung nicht mehr nur auf der
 Klebefläche beruht, sondern auch formschlüssig ist.
 
@@ -249,8 +246,7 @@ perfekt waren.
 Für die Vorderseite hätten wir auch echtes halbdurchlässiges Glas nehmen
 können. Das sieht besser aus, ist optisch gleichmäßiger und weniger
 empfindlich. Wir haben uns bewusst dagegen entschieden: Für diese Größe war es
-deutlich zu teuer, und die Lieferzeit hätte nicht in den Projektzeitraum
-gepasst. Stattdessen eine Acrylscheibe mit aufgeklebter Spiegelfolie — nicht so
+deutlich zu teuer. Stattdessen nahmen wir eine Acrylscheibe mit aufgeklebter Spiegelfolie, nicht so
 schön, aber für den Effekt völlig ausreichend.
 
 ---
@@ -263,8 +259,8 @@ einbauen, und zum Schluss die beiden Hälften zusammenfügen.
 
 Dass die Elektronik vor dem endgültigen Verkleben eingebaut und in Betrieb
 genommen werden muss, ist wichtig: Danach kommt man nicht mehr heran. Das ist
-eine bewusste Entscheidung — ein zugängliches Fach hätte eine Klappe oder
-Schrauben gebraucht und den Rahmen komplizierter gemacht —, aber man muss sie
+eine bewusste Entscheidung, ein zugängliches Fach hätte eine Klappe oder
+Schrauben gebraucht und den Rahmen komplizierter gemacht, aber man muss sie
 beim Zusammenbau eben mitdenken.
 
 ---
@@ -278,7 +274,7 @@ aus dem Platinenentwurf.
 
 Das größte Ärgernis. Der ESP32 soll nach dem Aufspielen der Firmware ein
 eigenes kleines Netz öffnen, in das man sich einwählt, um ihm die Zugangsdaten
-zum Heimnetz zu geben. Genau das hat lange nicht funktioniert — das Netz kam
+zum Heimnetz zu geben. Genau das hat lange nicht funktioniert, das Netz kam
 nicht sauber zustande, die Verbindung brach ab, die Konfigurationsseite war
 nicht erreichbar. Und ohne die kommt man an die LED-Einstellungen nicht heran.
 
@@ -294,8 +290,10 @@ Umgebung in Ordnung ist, statt sofort das neue Bauteil zu verdächtigen.
 ### Wackelkontakte am LED-Streifen
 
 Die Anschlusskabel am gekauften LED-Streifen sind sehr dünn. In den
-Schraubklemmen auf unserer Platine haben sie nicht zuverlässig gegriffen —
-die Klemme drückt die feinen Litzen eher zur Seite, als sie festzuhalten.
+Schraubklemmen auf unserer Platine haben sie nicht zuverlässig gegriffen,
+die Klemme drückt die feinen Litzen eher zur Seite, als sie festzuhalten. 
+Dies konnten wir feststellen, nachdem wir mit dem Multimeter nachgemessen 
+haben und somit alle Platinenseitigen Fehler ausschließen konnten.
 
 Das Ergebnis war ein Fehlerbild, das sich wie ein Softwareproblem anfühlt: Es
 leuchtet nicht, dann doch kurz, dann wieder nicht, beim Anfassen ändert sich
@@ -307,14 +305,14 @@ dass es schlicht keine durchgehende elektrische Verbindung gab.
 Unser Netzteil kam mit einem konfektionierbaren Stecker, und der war zunächst
 falsch herum zusammengebaut: Plus und Minus vertauscht.
 
-Die Folge war, dass nichts passierte. Keine Funktion, aber auch kein Schaden —
+Die Folge war, dass nichts passierte. Keine Funktion, aber auch kein Schaden,
 und genau das ist der Punkt. Der Verpolschutz auf unserer Platine hat
 funktioniert, wie er sollte: Er hat den Stromfluss gesperrt, statt die
 Schaltung durchbrennen zu lassen. Nichts ist kaputtgegangen, nichts musste
 getauscht werden.
 
 Damit war der Schutz unfreiwillig unter realen Bedingungen getestet. Ein
-schönerer Funktionsnachweis als jede Messung — auch wenn wir ihn nicht geplant
+schönerer Funktionsnachweis als jede Messung, auch wenn wir ihn nicht geplant
 hatten.
 
 Nachdem der Stecker richtig herum zusammengesetzt war, lief die Versorgung
@@ -327,7 +325,7 @@ dann endlich geleuchtet.
 
 **Eine Leiterplatte lässt sich heute mit KI entwerfen.** Das hat vor ein paar
 Jahren noch anders ausgesehen. Das Rechnen, das Prüfen, das stupide
-Durchgehen von hunderten Verbindungen — all das macht sie zuverlässig und
+Durchgehen von hunderten Verbindungen, all das macht sie zuverlässig und
 gründlich, und sie hat in unserer Vorgabe Fehler gefunden, die uns teuer
 geworden wären.
 
@@ -335,8 +333,8 @@ geworden wären.
 fertig und trotzdem nicht brauchbar. Das ist die wichtigste Erkenntnis aus dem
 Projekt: Eine bestandene Regelprüfung heißt nicht, dass das Ergebnis gut ist.
 Sie heißt nur, dass keine Regel verletzt wurde. Alles, was man nicht als Regel
-formulieren kann — dass zusammengehörige Dinge beieinander liegen, dass man mit
-dem Schraubendreher herankommt, dass ein Aufbau im Fehlerfall messbar ist —
+formulieren kann, dass zusammengehörige Dinge beieinander liegen, dass man mit
+dem Schraubendreher herankommt, dass ein Aufbau im Fehlerfall messbar ist,
 fällt durch dieses Raster.
 
 **Der Aufwand lag woanders, als wir dachten.** Ein erheblicher Teil der Zeit
@@ -346,16 +344,11 @@ vergleichsweise schnell fertig. Was Zeit gekostet hat, war ein falsch
 konfiguriertes Heimnetz, zu dünne Kabel und ein verkehrt herum
 zusammengesteckter Stecker.
 
-**Und wir hätten früher anfangen sollen.** Von der verfügbaren Zeit haben wir
-einen Bruchteil genutzt. Das hat am Ergebnis nichts geändert, aber jeder der
-Zusammenbau-Fehler hat sich dadurch deutlich unangenehmer angefühlt, als er
-musste.
-
 ---
 
 ## Ausblick: Könnte eine KI auch das Layout lernen?
 
-Bleibt die Frage, ob die schwache Stelle — die Platzierung — eine
+Bleibt die Frage, ob die schwache Stelle, die Platzierung, eine
 grundsätzliche Grenze ist oder nur fehlende Erfahrung.
 
 Vieles spricht für das Zweite. Was gefehlt hat, war kein Fachwissen. Die
@@ -374,16 +367,16 @@ was eine Regelprüfung kennt.
 Unsere Erwartung wäre, dass ein so angelernter Agent spätestens beim dritten
 Projekt ein Layout abliefert, das keine grobe Nacharbeit mehr braucht. Nicht,
 weil er plötzlich Intuition hätte, sondern weil das, was wir Intuition nennen,
-hier zu einem guten Teil aus verdichteter Erfahrung besteht — und Erfahrung
+hier zu einem guten Teil aus verdichteter Erfahrung besteht und Erfahrung
 kann man aufschreiben und weitergeben.
 
 Dieses Projekt hat dafür schon im Kleinen funktioniert. Beim Bau des Plugins
-hat uns ein bestimmtes Datenformat rund zwanzig Fehlversuche gekostet, bis wir
+hat uns ein bestimmtes Datenformat viele Fehlversuche gekostet, bis wir
 es herausgefunden hatten. Aufgeschrieben ist es jetzt eine Zeile. Beim nächsten
 Mal kostet es nichts mehr.
 
 Offen bleibt, ob sich Platzierungsgüte überhaupt so eindeutig beschreiben lässt.
 Ein falsches Datenformat ist nachweisbar falsch. „Unaufgeräumt" ist ein Urteil
 und kein Messwert. Es kann also gut sein, dass ein Agent hier nur so gut wird
-wie die Begründungen, die man ihm mitgibt — und dass am Ende trotzdem jemand
+wie die Begründungen, die man ihm mitgibt und dass am Ende trotzdem jemand
 draufschauen muss, bevor bestellt wird.
